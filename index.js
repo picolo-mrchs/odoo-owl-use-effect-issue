@@ -18,18 +18,29 @@ class Item extends Component {
 class ItemList extends Component {
   static template = xml`
     <div class="item-list" t-if="state.status == 'loaded'">
-      <h2>Items (<t t-esc="itemsArray.length"/>)</h2>
-      <t t-foreach="itemsArray" t-as="item" t-key="item.uuid">
-        <Item item="item"/>
-      </t>
+      <div class="tasks-section">
+        <h2>Tasks (<t t-esc="state.tasks.length"/>)</h2>
+        <t t-foreach="state.tasks" t-as="item" t-key="item.uuid">
+          <Item item="item"/>
+        </t>
+      </div>
+      <div class="events-section">
+        <h2>Events (<t t-esc="state.events.length"/>)</h2>
+        <t t-foreach="state.events" t-as="item" t-key="item.uuid">
+          <Item item="item"/>
+        </t>
+      </div>
     </div>
   `;
 
   static components = { Item };
   items = useItems();
   state = useState({
-      status: "init"
-    });
+    tasks: [],
+    events: [],
+    status: "init"
+  });
+
   setup() {
     onWillStart(async () => {
       if (this.state.status === "init") {
@@ -38,15 +49,11 @@ class ItemList extends Component {
       }
     });
 
-    // useEffect(() => {
-    //   const itemsArray = Array.from(this.items.values());
-    //   this.state.tasks = itemsArray.filter(item => item.kind === 'task');
-    //   this.state.events = itemsArray.filter(item => item.kind === 'event');
-    // }, () => [this.items]);
-  }
-
-  get itemsArray() {
-    return Array.from(this.items.values());
+    useEffect(() => {
+      const itemsArray = Array.from(this.items.values());
+      this.state.tasks = itemsArray.filter(item => item.kind === 'task');
+      this.state.events = itemsArray.filter(item => item.kind === 'event');
+    }, () => [this.items]);
   }
 }
 
