@@ -1,0 +1,25 @@
+{
+  "name": "owl-reactive-map",
+  "version": "1.0.0",
+  "description": "Reactive map implementation using Owl framework",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "owl",
+    "reactive",
+    "map"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^7.0.6"
+  },
+  "dependencies": {
+    "@odoo/owl": "^2.8.0"
+  }
+}
